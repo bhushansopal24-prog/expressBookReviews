@@ -1,5 +1,5 @@
 Command:
-curl -s https://api.github.com/repos/bhushansopal24-prog/expressBookReviews
+curl -s https://api.github.com/repos/bhushansopal24-prog/expressBookReviews | jq '{full_name, fork, parent: {full_name: .parent.full_name, fork: .parent.fork}, source: {full_name: .source.full_name}}'
 
 Output:
 {
