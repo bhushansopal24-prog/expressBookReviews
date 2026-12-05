@@ -1,8 +1,26 @@
 const express = require('express');
+const axios = require('axios');
 let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
 let users = require("./auth_users.js").users;
 const public_users = express.Router();
+
+// Axios async/await client for the book endpoints defined in this application.
+// Set PORT when running the server on a non-default port.
+const API_BASE_URL = process.env.API_BASE_URL || `http://127.0.0.1:${process.env.PORT || 5000}`;
+
+const fetchWithAxios = (pathBuilder) => async (req, res) => {
+  try {
+    const response = await axios.get(`${API_BASE_URL}${pathBuilder(req)}`);
+    return res.status(response.status).json(response.data);
+  } catch (error) {
+    const status = error.response ? error.response.status : 502;
+    const data = error.response
+      ? error.response.data
+      : { message: "Unable to retrieve book data from the API.", detail: error.message };
+    return res.status(status).json(data);
+  }
+};
 
 
 public_users.post("/register", (req, res) => {
@@ -71,5 +89,19 @@ public_users.get('/review/:isbn', function (req, res) {
   }
   return res.status(200).json(book.reviews);
 });
+
+
+// Axios + async/await endpoints (Tasks 10–13).
+// These endpoints call the standard book routes above using Axios and return the API data.
+public_users.get("/books", fetchWithAxios(() => "/"));
+public_users.get("/books/isbn/:isbn", fetchWithAxios(
+  req => `/isbn/${encodeURIComponent(req.params.isbn)}`
+));
+public_users.get("/books/author/:author", fetchWithAxios(
+  req => `/author/${encodeURIComponent(req.params.author)}`
+));
+public_users.get("/books/title/:title", fetchWithAxios(
+  req => `/title/${encodeURIComponent(req.params.title)}`
+));
 
 module.exports.general = public_users;
