@@ -43,10 +43,32 @@ regd_users.post("/login", (req, res) => {
   });
 });
 
-// Add a book review
+// Add or update a review for a book. The JWT middleware sets req.user.
 regd_users.put("/auth/review/:isbn", (req, res) => {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
+  const { isbn } = req.params;
+  const { review } = req.body;
+  const username = req.user && req.user.username;
+
+  if (!username) {
+    return res.status(401).json({ message: "Authentication required." });
+  }
+
+  const book = books[isbn];
+  if (!book) {
+    return res.status(404).json({ message: "Book not found" });
+  }
+
+  if (typeof review !== "string" || review.trim() === "") {
+    return res.status(400).json({ message: "A non-empty review is required." });
+  }
+
+  const isUpdate = Object.prototype.hasOwnProperty.call(book.reviews, username);
+  book.reviews[username] = review.trim();
+
+  return res.status(200).json({
+    message: isUpdate ? "Review successfully updated" : "Review successfully added",
+    reviews: book.reviews
+  });
 });
 
 module.exports.authenticated = regd_users;
