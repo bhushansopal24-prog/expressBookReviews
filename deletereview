@@ -1,0 +1,8 @@
+Command:
+curl -X DELETE http://localhost:5000/customer/auth/review/1 -H "Authorization: Bearer YOUR_JWT_TOKEN"
+
+Output (assuming bookuser01 has already added a review for ISBN 1):
+{
+  "message": "Review successfully deleted",
+  "reviews": {}
+}
