@@ -5,13 +5,17 @@ const regd_users = express.Router();
 
 let users = [];
 
-const isValid = (username)=>{ //returns boolean
-//write code to check is the username is valid
-}
+const isValid = (username) => {
+  // A username is valid when it has not already been registered.
+  return users.some(user => user.username === username);
+};
 
-const authenticatedUser = (username,password)=>{ //returns boolean
-//write code to check if username and password match the one we have in records.
-}
+const authenticatedUser = (username, password) => {
+  // Check that the supplied username and password match a registered user.
+  return users.some(
+    user => user.username === username && user.password === password
+  );
+};
 
 //only registered users can login
 regd_users.post("/login", (req,res) => {
