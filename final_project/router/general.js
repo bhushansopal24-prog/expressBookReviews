@@ -27,9 +27,15 @@ public_users.get('/isbn/:isbn', function (req, res) {
  });
   
 // Get book details based on author
-public_users.get('/author/:author',function (req, res) {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
+public_users.get('/author/:author', function (req, res) {
+  // Match author names without case sensitivity.
+  const requestedAuthor = req.params.author.toLowerCase();
+  const matchingBooks = Object.fromEntries(
+    Object.entries(books).filter(([, book]) =>
+      book.author.toLowerCase() === requestedAuthor
+    )
+  );
+  return res.status(200).json(matchingBooks);
 });
 
 // Get all books based on title
