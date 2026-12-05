@@ -1,0 +1,15 @@
+Command:
+curl -s https://api.github.com/repos/bhushansopal24-prog/expressBookReviews
+
+Output:
+{
+  "full_name": "bhushansopal24-prog/expressBookReviews",
+  "fork": true,
+  "parent": {
+    "full_name": "ibm-developer-skills-network/expressBookReviews",
+    "fork": false
+  },
+  "source": {
+    "full_name": "ibm-developer-skills-network/expressBookReviews"
+  }
+}
